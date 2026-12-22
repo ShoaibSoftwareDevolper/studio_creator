@@ -1,0 +1,49 @@
+[project]
+name = "personalstudio"
+version = "0.2.0"
+description = "Private, local-first video production infrastructure"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "typer==0.29.3",
+  "pydantic==2.14.4",
+  "rich==15.0.0",
+  "psutil==7.2.2",
+  "httpx==0.29.0",
+  "yt-dlp==2026.12.12",
+  "yt-dlp-ejs==0.9.0",
+]
+
+[project.scripts]
+studio = "personalstudio.cli:main"
+
+[build-system]
+requires = ["uv_build==0.13.15"]
+build-backend = "uv_build"
+
+[dependency-groups]
+analysis = [
+    "av==19.1.0",
+    "fonttools==4.69.1",
+    "numpy==2.5.5",
+    "opencv-python-headless==5.1.0.95",
+    "pillow==13.0.0",
+    "scenedetect==0.7.4",
+    "scipy==1.18.1",
+]
+creation = [
+    "skia-python==144.1",
+    "uharfbuzz==0.57.0",
+]
+dev = ["pytest==9.2.0", "ruff==0.17.7"]
+
+[tool.uv]
+required-version = ">=0.12.23,<0.14"
+package = true
+# PySceneDetect hard-codes GUI OpenCV; the qualified headless wheel supplies cv2.
+exclude-dependencies = ["opencv-python"]
+
+[[tool.uv.index]]
+name = "pypi"
+url = "https://pypi.org/simple"
+default = true

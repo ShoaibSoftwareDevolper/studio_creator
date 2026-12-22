@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "resources": {
+    "max_heavy_jobs": 1,
+    "browser_concurrency": 1,
+    "cpu_budget": 4,
+    "process_rss_limit_bytes": 4294967296,
+    "min_available_ram_bytes": 3221225472,
+    "disk_stop_bytes": 8589934592,
+    "scratch_headroom_bytes": 12884901888,
+    "cache_quota_bytes": 4294967296
+  },
+  "render": {
+    "profile": "review",
+    "aspect": "landscape",
+    "frame_rate": {"num": "30", "den": "1"},
+    "enable_60_fps": false
+  },
+  "external_read_roots": []
+}

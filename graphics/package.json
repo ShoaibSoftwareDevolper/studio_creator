@@ -1,0 +1,28 @@
+{
+  "name": "personalstudio-contracts",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "PersonalStudio contracts and supervised static and motion scene worker",
+  "engines": {
+    "node": ">=22.22.0 <23"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node stamp.mjs",
+    "validate": "node dist/validate.js"
+  },
+  "dependencies": {
+    "ajv": "8.20.0",
+    "remotion": "4.0.550",
+    "@remotion/renderer": "4.0.550",
+    "@remotion/bundler": "4.0.550",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "typescript": "7.0.2",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0"
+  }
+}
